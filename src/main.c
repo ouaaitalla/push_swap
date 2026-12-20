@@ -14,6 +14,7 @@ int main(void)
     printf("Top: %d\n", a.top->value);
     printf("Last: %d\n", a.top->prev->value);
 
-    // stack_free(&a);
+    stack_free(&a);
+    printf("After: %d\n", a.size);
     return (0);
 }
