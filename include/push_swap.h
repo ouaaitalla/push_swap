@@ -33,6 +33,7 @@ void    stack_init(t_stack *stack);
 void    stack_add_back(t_stack *stack, int value);
 void    stack_free(t_stack *stack);
 int     stack_size(t_stack *stack);
+int     stack_is_empty(t_stack *stack);
 
 /* Parsing */
 
