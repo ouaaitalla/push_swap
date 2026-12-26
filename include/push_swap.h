@@ -39,6 +39,8 @@ int     stack_is_empty(t_stack *stack);
 
 int     parse_input(int argc, char **argv, t_push_swap *ps);
 int     validate_duplicates(t_stack *stack);
+int     parse_number(const char *str, int *result);
+char    **split_arguments(int argc, char **argv);
 
 /* Operations */
 

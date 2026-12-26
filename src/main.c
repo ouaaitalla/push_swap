@@ -2,36 +2,27 @@
 #include "../include/push_swap.h"
 #include <stdio.h>
 #include <assert.h>
+#include <string.h>
 
 int main(void)
 {
-    t_stack a;
-    t_stack b;
+    char *argv[] = {"./push_swap", "10 20 30", NULL};
+    char **tokens;
 
-    stack_init(&a);
-    stack_init(&b);
+    tokens = split_arguments(2, argv);
 
-    stack_add_back(&a, 10);
-    stack_add_back(&a, 20);
+    assert(tokens != NULL);
+    assert(strcmp(tokens[0], "10") == 0);
+    assert(strcmp(tokens[1], "20") == 0);
+    assert(strcmp(tokens[2], "30") == 0);
+    assert(tokens[3] == NULL);
 
-    stack_add_back(&b, 5);
-    stack_add_back(&b, 8);
+    printf("Split test passed!\n");
 
-    pa(&a, &b);
+    free(tokens[0]);
+    free(tokens[1]);
+    free(tokens[2]);
+    free(tokens);
 
-    assert(a.size == 3);
-    assert(b.size == 1);
-
-    assert(a.top->value == 5);
-    assert(a.top->next->value == 10);
-    assert(a.top->next->next->value == 20);
-
-    assert(b.top->value == 8);
-
-    printf("pa test passed!\n");
-
-    stack_free(&a);
-    stack_free(&b);
     return (0);
 }
-
